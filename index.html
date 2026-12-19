@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fff7f7">
+    <meta name="description" content="Instances is a community-first social space.">
+    <link rel="icon" href="data:,">
+    <title>Instances — your people, your place</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Instances home">
+        <span class="brand-mark" aria-hidden="true">i</span>
+        <span>instances</span>
+      </a>
+      <label class="search">
+        <span class="sr-only">Search Instances</span>
+        <span aria-hidden="true">⌕</span>
+        <input id="search-input" type="search" placeholder="Search Instances">
+      </label>
+      <div class="topbar-actions">
+        <span class="demo-label">DEMO</span>
+        <button class="avatar avatar-self" aria-label="Your profile">A</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="left-sidebar" aria-label="Main navigation">
+        <div class="profile-mini">
+          <span class="avatar avatar-self">A</span>
+          <span><strong>Alex Morgan</strong><small>Your profile</small></span>
+        </div>
+        <nav class="main-nav">
+          <button class="nav-item active" data-view="home"><span>⌂</span> Home</button>
+          <button class="nav-item" data-view="messages"><span>▤</span> Messages <span class="nav-count">2</span></button>
+          <button class="nav-item" data-view="friends"><span>♧</span> Friends</button>
+          <button class="nav-item" data-view="groups"><span>◎</span> Communities</button>
+          <button class="nav-item" data-view="saved"><span>♡</span> Saved</button>
+        </nav>
+        <div class="sidebar-divider"></div>
+        <p class="side-heading">YOUR COMMUNITIES</p>
+        <button class="community-link"><span class="community-dot dot-peach">✿</span> Plant people</button>
+        <button class="community-link"><span class="community-dot dot-lilac">⌂</span> City makers</button>
+        <button class="community-link"><span class="community-dot dot-yellow">☼</span> Slow Sundays</button>
+        <div class="sidebar-spacer"></div>
+        <button class="safety-link" data-view="safety"><span>♡</span><span><strong>Safety desk</strong><small>Review reported content only</small></span></button>
+      </aside>
+
+      <main id="main-content">
+        <section class="view active" id="view-home" aria-label="Home feed">
+          <div class="welcome-row">
+            <div><p class="eyebrow">FRIDAY, OCTOBER 18</p><h1>Your corner of the world.</h1></div>
+            <button class="soft-button" id="customize-button">✦ &nbsp; Make it yours</button>
+          </div>
+
+          <section class="stories-panel" aria-label="Stories">
+            <div class="stories-heading"><h2>Little moments</h2><button class="text-button" id="story-next">See all →</button></div>
+            <div class="story-list">
+              <button class="story-card story-add" data-story="Your story">
+                <span class="story-avatar add-avatar">＋</span><span>Add to your day</span>
+              </button>
+              <button class="story-card" data-story="Maya's morning walk"><span class="story-avatar story-maya">M</span><span>Maya</span></button>
+              <button class="story-card" data-story="Jordan's new studio"><span class="story-avatar story-jordan">J</span><span>Jordan</span></button>
+              <button class="story-card" data-story="Rae's weekend finds"><span class="story-avatar story-rae">R</span><span>Rae</span></button>
+              <button class="story-card" data-story="Sam's garden update"><span class="story-avatar story-sam">S</span><span>Sam</span></button>
+            </div>
+          </section>
+
+          <section class="composer card">
+            <div class="composer-top"><span class="avatar avatar-self">A</span><button id="composer-prompt">What’s on your mind, Alex?</button></div>
+            <div class="composer-bottom">
+              <span class="composer-hint">A good place to share a small thing.</span>
+              <button class="primary-button" id="publish-button">Share a moment</button>
+            </div>
+            <textarea id="post-input" aria-label="Write a post" placeholder="Write something for your people…" rows="3" hidden></textarea>
+          </section>
+
+          <div class="feed-heading"><h2>From your people</h2><button class="text-button" id="sort-button">For you⌄</button></div>
+          <div id="feed" class="feed"></div>
+          <p id="empty-feed" class="empty-state" hidden>Nothing here yet. Search for a person or community to find your people.</p>
+        </section>
+
+        <section class="view" id="view-messages" aria-label="Messages">
+          <div class="welcome-row"><div><p class="eyebrow">YOUR PRIVATE SPACE</p><h1>Messages</h1></div><span class="privacy-chip">🔒 Only you and the people you message</span></div>
+          <div class="messages-card card">
+            <div class="conversation-list">
+              <h2>Inbox</h2>
+              <button class="conversation active" data-conversation="maya"><span class="avatar avatar-maya">M</span><span><strong>Maya Chen</strong><small>That sounds like a lovely plan!</small></span><i></i></button>
+              <button class="conversation" data-conversation="jordan"><span class="avatar avatar-jordan">J</span><span><strong>Jordan Lee</strong><small>Sent you a photo</small></span></button>
+              <p class="inbox-note">Messages are private to the participants. Safety review can only see the exact excerpt someone chooses to report.</p>
+            </div>
+            <div class="conversation-thread">
+              <div class="thread-header"><span class="avatar avatar-maya">M</span><span><strong id="chat-name">Maya Chen</strong><small>Connected with you</small></span><button class="icon-button" aria-label="More conversation options">•••</button></div>
+              <div class="thread-messages" id="thread-messages"></div>
+              <form class="message-form" id="message-form"><label class="sr-only" for="message-input">Write a message</label><input id="message-input" placeholder="Write a message…" autocomplete="off"><button class="primary-button" type="submit">Send</button></form>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-safety" aria-label="Safety desk">
+          <div class="welcome-row"><div><p class="eyebrow">TRANSPARENT & ACCOUNTABLE</p><h1>Safety desk</h1></div><span class="privacy-chip">🔐 Reported excerpts only</span></div>
+          <div class="notice-card"><span class="notice-icon">♡</span><div><strong>Privacy comes first.</strong><p>This demo has no access to private inboxes. Reviewers can only see a specific message excerpt after someone chooses to report it. Every review is recorded below.</p></div></div>
+          <div class="safety-columns">
+            <section class="card report-card"><div class="section-title"><div><p class="eyebrow">COMMUNITY CARE</p><h2>Reported excerpts</h2></div><span class="count-pill" id="report-count">0</span></div><div id="reports-list"></div></section>
+            <section class="card audit-card"><div class="section-title"><div><p class="eyebrow">ACCOUNTABILITY</p><h2>Review activity</h2></div></div><div id="audit-list"></div></section>
+          </div>
+        </section>
+
+        <section class="view" id="view-friends" aria-label="Friends">
+          <div class="welcome-row"><div><p class="eyebrow">GOOD PEOPLE, GOOD COMPANY</p><h1>Your friends</h1></div></div>
+          <div class="people-grid" id="friends-grid"></div>
+        </section>
+
+        <section class="view" id="view-groups" aria-label="Communities">
+          <div class="welcome-row"><div><p class="eyebrow">FIND YOUR PEOPLE</p><h1>Communities</h1></div><button class="primary-button" id="create-group">＋ Start a community</button></div>
+          <div class="group-grid" id="groups-grid"></div>
+        </section>
+
+        <section class="view" id="view-saved" aria-label="Saved posts">
+          <div class="welcome-row"><div><p class="eyebrow">KEEP THE GOOD STUFF</p><h1>Saved moments</h1></div></div>
+          <div id="saved-feed" class="feed"></div>
+          <p id="empty-saved" class="empty-state">Save a post and it’ll be waiting here.</p>
+        </section>
+      </main>
+
+      <aside class="right-sidebar" aria-label="Discover and reminders">
+        <section class="side-card day-card"><p class="eyebrow">A GENTLE REMINDER</p><p class="day-quote">“You don’t have to do it all today.”</p><span>Take what you need, leave the rest.</span><div class="quote-flower">✿</div></section>
+        <section class="side-card birthday-card"><div class="side-card-title"><h2>Today, together</h2><span>✦</span></div><div class="birthday-row"><span class="birthday-emoji">🎂</span><span><strong>It’s Rae’s birthday!</strong><small>Send a little love their way.</small></span></div><button class="outline-button" id="birthday-button">Wish Rae well</button></section>
+        <section class="side-card discover-card"><div class="side-card-title"><h2>Find your people</h2><button class="text-button" data-view="groups">Explore</button></div><div class="discover-row"><span class="community-dot dot-peach">✿</span><span><strong>Plant people</strong><small>2.4k members · Nature</small></span><button class="join-button">＋</button></div><div class="discover-row"><span class="community-dot dot-yellow">☼</span><span><strong>Slow Sundays</strong><small>890 members · Lifestyle</small></span><button class="join-button">＋</button></div></section>
+        <footer class="footer-links"><a href="#privacy" id="privacy-link">Privacy</a><a href="#about" id="about-link">About</a><span>© 2026 Instances</span></footer>
+      </aside>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <dialog id="report-dialog" class="dialog">
+      <form method="dialog" id="report-form">
+        <button class="dialog-close" value="cancel" aria-label="Close">×</button>
+        <p class="eyebrow">COMMUNITY CARE</p><h2>Report this message?</h2>
+        <p class="dialog-copy">Only this selected excerpt will be sent to the Safety Desk for review. The reviewer won’t receive access to the rest of your conversation.</p>
+        <blockquote id="reported-excerpt"></blockquote>
+        <label for="report-reason">What’s the concern?</label>
+        <select id="report-reason" required><option value="">Choose a reason</option><option>Harassment or bullying</option><option>Threat or violence</option><option>Spam or scam</option><option>Something else</option></select>
+        <div class="dialog-actions"><button class="outline-button" value="cancel">Cancel</button><button class="primary-button" id="confirm-report" value="submit">Send report</button></div>
+      </form>
+    </dialog>
+    <script src="app.js"></script>
+  </body>
+</html>
